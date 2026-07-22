@@ -1,0 +1,10 @@
+# Dependencies for the GAMUT release tooling.
+#
+# download_images.py  (reconstruct images from CRAG-MM):
+datasets>=2.14.0
+pillow>=9.0.0
+requests>=2.28.0
+#
+# evaluation/ harness  (LLM-as-judge over an OpenAI-compatible API):
+openai>=1.40.0
+pydantic>=2.0

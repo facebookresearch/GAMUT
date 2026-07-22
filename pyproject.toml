@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gamut-eval"
+version = "0.1.0"
+description = "GAMUT: tooling for a two-level meta-rubric benchmark for long-form factuality (image downloader + rubric-graded LLM-as-judge evaluation harness)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "CC-BY-NC-4.0" }
+dependencies = [
+    # download_images.py
+    "datasets>=2.14.0",
+    "pillow>=9.0.0",
+    "requests>=2.28.0",
+    # evaluation harness
+    "openai>=1.40.0",
+    "pydantic>=2.0",
+]
+
+[project.scripts]
+gamut-eval = "evaluate:main"
+
+[tool.setuptools]
+py-modules = ["download_images"]
+
+[tool.setuptools.packages.find]
+where = ["evaluation"]
+include = ["gamut_eval*"]
