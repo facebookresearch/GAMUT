@@ -65,14 +65,30 @@ pip install -r requirements.txt
 Images are **not** redistributed here. Reconstruct them from CRAG-MM:
 
 ```bash
-python download_images.py --output-dir ./gamut_data
+python download_images.py --output-dir ./gamut_data \
+    --contact "https://your-project.example"   # or an email
 ```
+
+**About `--contact`:** the URL-only images are hosted on Wikimedia Commons,
+whose [User-Agent policy](https://meta.wikimedia.org/wiki/User-Agent_policy)
+requires requests to identify the client and include a contact (a URL or email).
+Pass your own contact via `--contact`; the script adds it to the HTTP
+User-Agent. Without it, Wikimedia may throttle (HTTP 429) or block (403) the
+downloads. (You can alternatively override the full string with `--user-agent`.)
 
 This writes `gamut_data/images/<session_id>.png` and a
 `gamut_data/gamut_with_images.jsonl` that adds an `image_path` field to every
 example. Some CRAG-MM images are fetched from URLs that may become invalid over
 time; the script is non-fatal on such misses and prints an explicit summary
 (and a `missing_images.txt`) so any gaps are unmistakable.
+
+**Resuming:** the script resumes by default — re-running it skips any example
+whose `images/<session_id>.png` already exists, so an interrupted run (or a
+retry after some URLs failed) only fetches what's still missing. Downloads are
+written to a `.part` file and renamed into place only once complete, so an
+existing final `.png` is guaranteed intact (no re-verification needed); any
+leftover `.part` files from an interrupted run are cleaned up automatically at
+startup. Pass `--overwrite` to re-download everything from scratch.
 
 ## Evaluation
 
